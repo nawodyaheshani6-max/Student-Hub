@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-animation"></div>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage" class="login-container">
+        <div class="login-box">
+            <h1>Student Hub</h1>
+            <p>Your University Learning Space</p>
+
+            <form id="loginForm">
+                <input type="email" id="loginEmail"
+                    placeholder="Enter Email" required>
+
+                <input type="password" id="loginPassword"
+                    placeholder="Enter Password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p>
+                Don't have an account?
+                <a href="#" onclick="showRegister()">Create Account</a>
+            </p>
+
+            <a href="#" onclick="showForgot()">Forgot Password?</a>
+        </div>
+    </section>
+
+    <!-- REGISTER PAGE -->
+    <section id="registerPage" class="login-container hidden">
+        <div class="login-box">
+            <h1>Create Account</h1>
+
+            <form id="registerForm">
+                <input type="text" id="regName"
+                    placeholder="Full Name" required>
+
+                <input type="email" id="regEmail"
+                    placeholder="Email Address" required>
+
+                <input type="password" id="regPassword"
+                    placeholder="Password" required>
+
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm Password" required>
+
+                <button type="submit">Register</button>
+            </form>
+
+            <a href="#" onclick="showLogin()">Back to Login</a>
+        </div>
+    </section>
+
+    <!-- FORGOT PASSWORD -->
+    <section id="forgotPage" class="login-container hidden">
+        <div class="login-box">
+            <h1>Reset Password</h1>
+
+            <input type="email" id="forgotEmail"
+                placeholder="Registered Email">
+
+            <input type="password" id="newPassword"
+                placeholder="New Password">
+
+            <button onclick="resetPassword()">Reset Password</button>
+
+            <a href="#" onclick="showLogin()">Back to Login</a>
+        </div>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="mainApp" class="app hidden">
+
+        <aside class="sidebar">
+            <h2>Student Hub</h2>
+
+            <nav>
+                <button onclick="showSection('dashboard')">Dashboard</button>
+                <button onclick="showSection('courses')">My Courses</button>
+                <button onclick="showSection('assignments')">Assignments</button>
+                <button onclick="showSection('exams')">Exam Planner</button>
+                <button onclick="showSection('certificates')">Certificates</button>
+                <button onclick="showSection('planner')">Study Planner</button>
+                <button onclick="showSection('profile')">My Profile</button>
+            </nav>
+
+            <button class="logout" onclick="logout()">Logout</button>
+        </aside>
+
+        <main class="content">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page">
+                <h1 id="welcomeMessage">Welcome to Student Hub!</h1>
+                <p>Manage your university learning journey.</p>
+
+                <div class="cards">
+                    <div class="card">
+                        <h3>Active Courses</h3>
+                        <h2 id="courseCount">0</h2>
+                    </div>
+
+                    <div class="card">
+                        <h3>Assignments</h3>
+                        <h2 id="assignmentCount">0</h2>
+                    </div>
+
+                    <div class="card">
+                        <h3>Upcoming Exams</h3>
+                        <h2 id="examCount">0</h2>
+                    </div>
+
+                    <div class="card">
+                        <h3>Weekly Progress</h3>
+                        <h2>75%</h2>
+                        <div class="progress">
+                            <div class="progress-fill" style="width:75%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="welcome-card">
+                    <h2>Keep Learning, Keep Growing!</h2>
+                    <p>Your goals are waiting for you. Stay focused and make every day count.</p>
+                </div>
+            </section>
+
+            <!-- COURSES -->
+            <section id="courses" class="page hidden">
+                <h1>My Courses</h1>
+
+                <input id="courseName" placeholder="Enter Course Name">
+                <button onclick="addCourse()">Add Course</button>
+
+                <div id="courseList" class="cards"></div>
+            </section>
+
+            <!-- ASSIGNMENTS -->
+            <section id="assignments" class="page hidden">
+                <h1>Assignment Manager</h1>
+
+                <input id="assignmentName" placeholder="Assignment Name">
+                <input type="date" id="assignmentDate">
+
+                <select id="assignmentPriority">
+                    <option value="High">High Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+                <button onclick="addAssignment()">Add Assignment</button>
+
+                <div id="assignmentList"></div>
+            </section>
+
+            <!-- EXAMS -->
+            <section id="exams" class="page hidden">
+                <h1>Exam Planner</h1>
+
+                <input id="examSubject" placeholder="Subject Name">
+                <input type="date" id="examDate">
+
+                <button onclick="addExam()">Add Exam</button>
+
+                <div id="examList"></div>
+            </section>
+
+            <!-- CERTIFICATES -->
+            <section id="certificates" class="page hidden">
+                <h1>My Certificates</h1>
+
+                <input id="certificateName" placeholder="Certificate Name">
+                <input id="certificateOrganization" placeholder="Issuing Organization">
+                <input type="date" id="certificateDate">
+
+                <button onclick="addCertificate()">Add Certificate</button>
+
+                <div id="certificateList"></div>
+            </section>
+
+            <!-- STUDY PLANNER -->
+            <section id="planner" class="page hidden">
+                <h1>Study Planner</h1>
+
+                <input id="studySubject" placeholder="Subject">
+                <select id="studyDay">
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+                </select>
+
+                <input type="time" id="studyTime">
+
+                <button onclick="addStudy()">Add Study Session</button>
+
+                <div id="studyList"></div>
+            </section>
+
+            <!-- PROFILE -->
+            <section id="profile" class="page hidden">
+                <h1>My Profile</h1>
+
+                <input id="profileName" placeholder="Full Name">
+                <input id="profileEmail" placeholder="Email">
+
+                <button onclick="updateProfile()">Update Profile</button>
+
+                <div class="welcome-card">
+                    <h2>Learning Achievements</h2>
+                    <p>Keep working towards your academic goals!</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
